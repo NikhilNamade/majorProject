@@ -1,0 +1,340 @@
+/* Navbar Styles */
+.navbar {
+  background-color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  height: 70px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  align-content: flex-start;
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80px;
+  position: relative;
+}
+
+/* Logo Styles */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  margin-left: 60px;
+  /* 50-80px margin from left */
+}
+
+.logo-image {
+  height: 120px;
+  /* Bigger logo size */
+  width: auto;
+  object-fit: contain;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.logo-image:hover {
+  transform: scale(1.05);
+}
+
+/* Right Side Container */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+/* Navigation Menu */
+.navbar-menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+  gap: 30px;
+}
+
+.navbar-item {
+  position: relative;
+}
+
+.navbar-link {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  font-size: 16px;
+  padding: 10px 15px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.navbar-link:hover {
+  color: #007bff;
+  background-color: rgba(0, 123, 255, 0.1);
+}
+
+.navbar-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 5px;
+  left: 50%;
+  background-color: #007bff;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.navbar-link:hover::after {
+  width: 80%;
+}
+
+/* Auth Section Styles */
+.navbar-auth {
+  display: flex;
+  align-items: center;
+}
+
+/* Desktop Auth - visible on desktop only */
+.desktop-auth {
+  display: flex;
+}
+
+/* Mobile Auth - hidden on desktop, shown in mobile menu */
+.mobile-auth {
+  display: none;
+}
+
+/* Login Button Styles */
+.login-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  outline: none;
+  min-width: 80px;
+}
+
+.login-btn:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+}
+
+/* Profile Image Styles */
+.profile-image {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+  border: 2px solid #007bff;
+  transition: all 0.3s ease;
+}
+
+.profile-image:hover {
+  transform: scale(1.1);
+  border-color: #0056b3;
+  box-shadow: 0 0 10px rgba(0, 123, 255, 0.4);
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-greeting {
+  color: #333;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.logout-btn {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+  background-color: #c82333;
+  transform: translateY(-1px);
+}
+
+/* Mobile Menu Toggle */
+.navbar-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.bar {
+  width: 25px;
+  height: 3px;
+  background-color: #333;
+  margin: 3px 0;
+  transition: 0.3s;
+  border-radius: 2px;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+  .navbar-container {
+    padding: 0 15px;
+    height: 70px;
+  }
+
+  .navbar-logo {
+    margin-left: 20px;
+    /* Reduced margin for mobile */
+  }
+
+  .logo-image {
+    height: 60px;
+    /* Bigger logo on mobile too */
+  }
+
+  .navbar-toggle {
+    display: flex;
+  }
+
+  /* Hide desktop auth on mobile */
+  .desktop-auth {
+    display: none;
+  }
+
+  /* Show mobile auth in toggle menu */
+  .mobile-auth {
+    display: block;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    margin-top: 15px;
+  }
+
+  .mobile-auth-select {
+    width: 200px;
+    margin: 0 auto;
+  }
+
+  .mobile-user-menu {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mobile-login-btn {
+    width: 150px;
+    margin: 0 auto;
+  }
+
+  .mobile-profile {
+    width: 50px;
+    height: 50px;
+  }
+
+  .navbar-right {
+    gap: 15px;
+  }
+
+  .navbar-menu {
+    position: fixed;
+    left: -100%;
+    top: 70px;
+    flex-direction: column;
+    background-color: #ffffff;
+    width: 100%;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+    padding: 20px 0;
+    gap: 0;
+  }
+
+  .navbar-menu.active {
+    left: 0;
+  }
+
+  .navbar-item {
+    margin: 10px 0;
+    width: 100%;
+  }
+
+  .navbar-link {
+    padding: 15px 20px;
+    display: block;
+    width: 100%;
+    font-size: 18px;
+  }
+
+  .navbar-link::after {
+    display: none;
+  }
+
+  /* Hamburger Animation */
+  .navbar-toggle.active .bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .navbar-toggle.active .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .navbar-toggle.active .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .navbar-container {
+    padding: 0 10px;
+  }
+
+  .navbar-logo {
+    margin-left: 10px;
+    /* Even smaller margin for very small screens */
+  }
+
+  .logo-image {
+    height: 50px;
+    /* Keep logo bigger even on small screens */
+  }
+
+  .navbar-link {
+    font-size: 16px;
+    padding: 12px 15px;
+  }
+}
+
+/* Smooth scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Add padding to body to account for fixed navbar */
+/* body {
+  padding-top: 70px;
+} */
+
+@media screen and (max-width: 768px) {
+  body {
+    padding-top: 60px;
+  }
+}
