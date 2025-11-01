@@ -25,7 +25,7 @@ const upload = multer({ storage }); // max 10MB
 
 route.post("/registerstaff",upload.fields([{ name: 'Profile', maxCount: 1 }]), async (req, res) => {
     try {
-        const {name,email,department,designation,employeeId,contactNo,gender,password} = req.body;
+        const {name,email,department,designation,employeeId,gender,password} = req.body;
         let user = await staff.findOne({email});
         if(user){
             return res.json({success:false,msg:"User already exists"});
@@ -70,7 +70,6 @@ route.post("/registerstaff",upload.fields([{ name: 'Profile', maxCount: 1 }]), a
             department,
             designation,
             employeeId,
-            contactNo,
             gender,
             password:hasPass,
             Profile:ProfileURL

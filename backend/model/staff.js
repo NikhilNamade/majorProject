@@ -23,10 +23,6 @@ const staffSchema = new Schema({
         type:String,
         required:true,
     },
-    contactNo:{
-        type:String,
-        required:true,
-    },
     gender:{
         type:String,
         required:true,
