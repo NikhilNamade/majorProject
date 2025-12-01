@@ -2,7 +2,6 @@ import React from 'react'
 import { useState } from "react"
 import { useNavigate } from 'react-router-dom';
 import '../ComponentCSS/Login.css';
-
 const Login = ({setProgress}) => {
     const [credentials, setCredentials] = useState({ email: "", password: "" });
     const navigator = useNavigate();
@@ -25,7 +24,7 @@ const Login = ({setProgress}) => {
             if (!data.success) {
                 alert(data.msg)
             } else {
-                navigator("/")
+                navigator("/home/overview")
                 localStorage.setItem("token",data.token)
             }
             setProgress(80)

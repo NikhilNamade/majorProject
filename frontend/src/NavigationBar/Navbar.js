@@ -3,7 +3,7 @@ import '../ComponentCSS/Navbar.css';
 import Logo from '../assests/Logo.png';
 import ProfileImg from '../assests/profile.png';
 import { APIContext } from '../context/APIContext';
-import { useNavigate ,Link} from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 
 const Navbar = () => {
     const { fecthByToken, currUser } = useContext(APIContext)
@@ -75,12 +75,25 @@ const Navbar = () => {
                                 Login
                             </button>
                         ) : (
-                            <div className="user-menu" onClick={() => {
-                                // navigation("/overView")
-                                localStorage.removeItem("token")
-                                setIsLoggedIn(false)
-                                }}>
-                                <img src={currUser ? currUser.Profile : ProfileImg} alt="Profile" className="profile-image" />
+                            <div className="user-menu">
+                                <div className="profile-wrapper">
+                                    <img
+                                        src={currUser ? currUser.Profile : ProfileImg}
+                                        alt="Profile"
+                                        className="profile-image"
+                                        onClick={() => setIsMenuOpen(!isMenuOpen)}
+                                    />
+                                    {isMenuOpen && (
+                                        <ul className="dropdown-menu">
+                                            <li onClick={() => {navigation("/overView");setIsMenuOpen(!isMenuOpen)}}>Overview</li>
+                                            <li onClick={() => {
+                                                localStorage.removeItem("token");
+                                                setIsLoggedIn(false);
+                                                setIsMenuOpen(!isMenuOpen)
+                                            }}>Logout</li>
+                                        </ul>
+                                    )}
+                                </div>
                             </div>
                         )}
                     </div>

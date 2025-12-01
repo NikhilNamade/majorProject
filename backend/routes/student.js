@@ -59,7 +59,7 @@ route.post("/registerStudent", upload.fields([{ name: 'Profile', maxCount: 1 }])
               stream.end(file.buffer); // send buffer to Cloudinary
             });
           };
-
+          
           const ProfileFile = req.files?.Profile?.[0];
           if (!ProfileFile) {
             return res.status(400).json({ success: false, error: "Both image and resume are required" });
